@@ -1,0 +1,4 @@
+'use client'
+import { ArrowUp } from 'lucide-react'
+import { useLanguage } from '@/src/context/LanguageContext'
+export function Footer() { const { content: p } = useLanguage(); return <footer className="border-t border-border"><div className="section-wrap flex flex-col justify-between gap-5 py-8 text-sm text-muted-text sm:flex-row sm:items-center"><span>{p.footer.copyright}</span><span>{p.footer.note}</span><div className="flex flex-wrap gap-4"><a href={p.github} target="_blank" rel="noreferrer" className="text-secondary-text hover:text-orange">GitHub</a><a href={p.resumeUrl} className="text-secondary-text hover:text-orange">{p.nav.resume}</a></div><a href="#top" className="flex items-center gap-2 text-secondary-text transition-colors hover:text-orange">{p.footer.back}<ArrowUp size={15} strokeWidth={1.75} /></a></div></footer> }
