@@ -6,4 +6,5 @@ import { EngineeringPrinciples } from '@/src/components/sections/EngineeringPrin
 import { ExperienceSection } from '@/src/components/sections/ExperienceSection'
 import { TechStack } from '@/src/components/sections/TechStack'
 import { IdeaCtaSection } from '@/src/components/sections/IdeaCtaSection'
-export default function Page() { return <><div className="fondo-portada" aria-hidden="true" /><div className="relative z-10"><Navbar /><main><HeroSection /><SelectedWork /><EngineeringPrinciples /><ExperienceSection /><TechStack /><IdeaCtaSection /></main><Footer /></div></> }
+import { AppRescueSection } from '@/src/components/sections/AppRescueSection'
+export default function Page() { return <><div className="fondo-portada" aria-hidden="true" /><div className="relative z-10"><Navbar /><main><HeroSection /><SelectedWork /><AppRescueSection /><EngineeringPrinciples /><ExperienceSection /><TechStack /><IdeaCtaSection /></main><Footer /></div></> }

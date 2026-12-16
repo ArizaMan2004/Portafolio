@@ -1,10 +1,12 @@
 // CUSTOMIZE: Edit identity, links, project details, screenshots and translations here.
 export type Project = { id: string; title: string; category: string; type: string; status: string; subtitle: string; description: string; challenge: string; solution: string; tags: string[]; image: string; domain: string }
 type Experience = { role: string; company: string; period: string; description: string }
+export type RescuePlan = { id: string; name: string; price: string; timing: string; featured: boolean; items: string[]; cta: string }
 type PortfolioData = {
-  name: string; fullName: string; initials: string; role: string; subtitle: string; location: string; email: string; github: string; brand: string; resumeUrl: string; inquiryUrl: string;
+  name: string; fullName: string; initials: string; role: string; subtitle: string; location: string; email: string; github: string; brand: string; resumeUrl: string; inquiryUrl: string; rescueUrl: string;
   metadata: { title: string; description: string };
-  nav: { work: string; experience: string; stack: string; contact: string; resume: string; open: string; close: string; home: string; mainLabel: string; mobileLabel: string; language: string };
+  nav: { work: string; rescue: string; experience: string; stack: string; contact: string; resume: string; open: string; close: string; home: string; mainLabel: string; mobileLabel: string; language: string };
+  rescue: { eyebrow: string; title: string; accent: string; description: string; problemsLabel: string; problems: string[]; plans: RescuePlan[]; featuredLabel: string; terms: string; stackNote: string };
   hero: { availability: string; eyebrow: string; heading: string; headingAccent: string; primary: string; secondary: string; scroll: string; sideNote: string; windowTitle: string; previewLabel: string; previewHeading: string; previewStatus: string; previewTags: string[]; previewFooter: string };
   work: { eyebrow: string; title: string; description: string; filterLabel: string; filters: { id: string; label: string }[]; view: string; close: string; challenge: string; solution: string; imageFallback: string };
   projects: Project[];
@@ -17,7 +19,9 @@ type PortfolioData = {
 }
 
 // CUSTOMIZE: Keep these verified details current. Project screenshot paths are set below per language.
-const identity = { name: 'Jesús Ariza', fullName: 'Jesús Alberto Ariza Loyo', initials: 'JA', location: 'Coro, Venezuela (UTC-4)', email: 'jesussdk2004@gmail.com', github: 'https://github.com/ArizaMan2004', brand: 'ariza-man', resumeUrl: '/resume', inquiryUrl: "mailto:jesussdk2004@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Let's%20Build%20It" }
+const identity = { name: 'Jesús Ariza', fullName: 'Jesús Alberto Ariza Loyo', initials: 'JA', location: 'Coro, Venezuela (UTC-4)', email: 'jesussdk2004@gmail.com', github: 'https://github.com/ArizaMan2004', brand: 'ariza-man', resumeUrl: '/resume', inquiryUrl: "mailto:jesussdk2004@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Let's%20Build%20It",
+  // The prefilled body asks for what the diagnosis needs, saving one round of emails.
+  rescueUrl: 'mailto:jesussdk2004@gmail.com?subject=' + encodeURIComponent('App Rescue — Free diagnosis') + '&body=' + encodeURIComponent('Built with (Lovable / Bolt / v0 / Cursor / other):\nWhat is broken:\nRepo or live link:\nDeadline:\n') }
 const tools = [
   ['Next.js (App Router)', 'React', 'TypeScript', 'JavaScript (ES6+)', 'Tailwind CSS', 'Framer Motion', 'HTML5 / CSS3'],
   ['Convex', 'Firebase (Auth & Firestore)', 'Node.js', 'Python', 'REST APIs', 'Vercel', 'Git & GitHub'],
@@ -29,7 +33,7 @@ export const portfolio: Record<'en' | 'es', PortfolioData> = {
   en: {
     ...identity, role: 'Systems Engineer & Product Designer', subtitle: 'End-to-end execution: Full-Stack Web Apps, Serverless Security, AI Automations & Visual Systems.',
     metadata: { title: 'Jesús Ariza — Systems Engineer & Product Designer', description: 'Full-stack systems, AI automation and visual design by Jesús Ariza.' },
-    nav: { work: 'Work', experience: 'Experience', stack: 'Stack', contact: 'Let’s talk', resume: 'Résumé', open: 'Open menu', close: 'Close menu', home: 'Go to homepage', mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', language: 'Language' },
+    nav: { work: 'Work', rescue: 'App Rescue', experience: 'Experience', stack: 'Stack', contact: 'Let’s talk', resume: 'Résumé', open: 'Open menu', close: 'Close menu', home: 'Go to homepage', mainLabel: 'Main navigation', mobileLabel: 'Mobile navigation', language: 'Language' },
     hero: { availability: 'Available for remote work', eyebrow: 'SYSTEMS ENGINEERING  /  PRODUCT DESIGN', heading: 'Ideas, designed.', headingAccent: 'Systems, built.', primary: 'Explore my work', secondary: 'Get in touch', scroll: 'SCROLL TO EXPLORE', sideNote: 'FROM FIRST IDEA.\nTO FINAL DEPLOY.', windowTitle: 'ariza-man / workspace', previewLabel: 'DESIGN + ENGINEERING', previewHeading: 'One vision. Every layer of the product.', previewStatus: 'CORO, VENEZUELA · UTC-4', previewTags: ['Full-stack', 'AI automation', 'Visual systems'], previewFooter: 'FROM CONCEPT TO PRODUCTION' },
     work: { eyebrow: 'SELECTED WORK', title: 'Built for the real world.', description: 'Products and systems shaped by practical problems, clear design, and careful engineering.', filterLabel: 'Filter projects', filters: [{ id: 'all', label: 'All work' }, { id: 'production', label: 'Production systems' }, { id: 'assessment', label: 'Technical assessment' }], view: 'Explore project', close: 'Close project details', challenge: 'The opportunity', solution: 'The approach', imageFallback: 'PROJECT OVERVIEW' },
     projects: [
@@ -37,6 +41,20 @@ export const portfolio: Record<'en' | 'es', PortfolioData> = {
       { id: 'andry-graphics', title: 'Andry Graphics', category: 'production', type: 'WEB PLATFORM / FULL-STACK', status: 'IN PRODUCTION', subtitle: 'A digital foundation for visual production.', description: 'A web platform and system for operations, technical catalog, commercial workflow, and digital presence in graphics and visual production.', challenge: 'Connect operational management, technical information, commercial workflow, and digital presence for a visual production business.', solution: 'Designed and developed an integrated web platform with a technical catalog and interfaces supporting day-to-day operations and commercial workflows.', tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'UI/UX Systems'], image: '', domain: 'Andry Graphics' },
       { id: 'lendloop', title: 'LendLoop', category: 'assessment', type: 'Technical Assessment • Engineering Proof of Concept', status: 'TECHNICAL ASSESSMENT', subtitle: 'A security-focused engineering proof of concept.', description: 'A technical assessment built with Next.js, Convex, and Clerk: serverless architecture, strict data minimization on public endpoints, server-side RBAC, signed bidirectional HMAC-SHA256 webhooks, and idempotent n8n + Docker workflows.', challenge: 'Implement the technical challenge with strict data minimization on public endpoints and authorization enforced on the server.', solution: 'Built a serverless Next.js, Convex, and Clerk architecture with server-side RBAC, bidirectional HMAC-SHA256 signed webhooks, and idempotent workflows in n8n and Docker.', tags: ['Next.js', 'Convex', 'Clerk', 'HMAC-SHA256', 'n8n', 'Docker'], image: '', domain: 'LendLoop' },
     ],
+    rescue: {
+      eyebrow: '48-HOUR APP RESCUE', title: 'Built your app with AI tools?', accent: 'I’ll get it working and launched.',
+      description: 'Lovable, Bolt, v0 or Cursor got you 90% of the way. Now the deploy fails, login breaks, or payments never go through. I find what is actually broken, fix it, and hand it back working, at a fixed price.',
+      problemsLabel: 'What I fix most often',
+      problems: ['Deploy or build failing', 'Login and auth not working', 'Stripe payments and webhooks', 'Database open to anyone (Firebase / Supabase rules)', 'One AI fix breaks three other things', 'Env vars, domain and hosting setup'],
+      featuredLabel: 'Most requested',
+      plans: [
+        { id: 'diagnosis', name: 'Free diagnosis', price: '$0', timing: '15 minutes', featured: false, items: ['I review your repo or a screen share', 'A clear list of what is broken and why', 'A fixed quote before any work starts'], cta: 'Book a free diagnosis' },
+        { id: 'fix-sprint', name: 'Fix Sprint', price: '$150', timing: 'Delivered in 48 hours', featured: true, items: ['One blocking problem fixed', 'Deploy, auth, payments, database rules or a critical bug', 'Short write-up of what changed and why'], cta: 'Start a Fix Sprint' },
+        { id: 'launch-pack', name: 'Launch Pack', price: '$300', timing: 'Delivered in 3–5 days', featured: false, items: ['Everything in Fix Sprint', 'Custom domain, auth and Stripe working end to end', 'Database rules and secrets locked down', 'Basic analytics to see your first users'], cta: 'Get launch-ready' },
+      ],
+      terms: '50% to start, 50% once you have seen it working. Working hours UTC-4, same as US Eastern.',
+      stackNote: 'Next.js · React · TypeScript · Firebase · Supabase · Vercel · Stripe',
+    },
     principles: { eyebrow: 'HOW I WORK', title: 'The details make the difference.', description: 'A good product needs clear design, reliable systems, and a foundation that can evolve.', items: [
       { icon: 'layers', title: 'Design with purpose', text: 'Start with the problem and make every interface decision earn its place.' }, { icon: 'code', title: 'Build for the long run', text: 'Keep architecture understandable, maintainable, and ready to grow.' }, { icon: 'sparkles', title: 'Connect the whole system', text: 'Bring design, application logic, data, and automation together.' }, { icon: 'users', title: 'Make it work for people', text: 'Build accessible, responsive experiences that respect the people using them.' },
     ] },
@@ -56,7 +74,7 @@ export const portfolio: Record<'en' | 'es', PortfolioData> = {
   es: {
     ...identity, role: 'Ingeniero de Sistemas y Product Designer', subtitle: 'Ejecución de punta a punta: Aplicaciones Web Full-Stack, Seguridad Serverless, Automatización con IA y Diseño Visual.',
     metadata: { title: 'Jesús Ariza — Ingeniero de Sistemas y Product Designer', description: 'Sistemas full-stack, automatización con IA y diseño visual por Jesús Ariza.' },
-    nav: { work: 'Proyectos', experience: 'Trayectoria', stack: 'Stack', contact: 'Hablemos', resume: 'Currículum', open: 'Abrir menú', close: 'Cerrar menú', home: 'Ir al inicio', mainLabel: 'Navegación principal', mobileLabel: 'Navegación móvil', language: 'Idioma' },
+    nav: { work: 'Proyectos', rescue: 'Rescate de apps', experience: 'Trayectoria', stack: 'Stack', contact: 'Hablemos', resume: 'Currículum', open: 'Abrir menú', close: 'Cerrar menú', home: 'Ir al inicio', mainLabel: 'Navegación principal', mobileLabel: 'Navegación móvil', language: 'Idioma' },
     hero: { availability: 'Disponible para trabajo remoto', eyebrow: 'INGENIERÍA DE SISTEMAS  /  DISEÑO DE PRODUCTO', heading: 'Ideas con diseño.', headingAccent: 'Sistemas que funcionan.', primary: 'Ver mis proyectos', secondary: 'Contactar', scroll: 'DESLIZA PARA EXPLORAR', sideNote: 'DESDE LA PRIMERA IDEA.\nHASTA EL DESPLIEGUE.', windowTitle: 'ariza-man / espacio de trabajo', previewLabel: 'DISEÑO + INGENIERÍA', previewHeading: 'Una visión. Cada capa del producto.', previewStatus: 'CORO, VENEZUELA · UTC-4', previewTags: ['Full-stack', 'Automatización con IA', 'Sistemas visuales'], previewFooter: 'DEL CONCEPTO A PRODUCCIÓN' },
     work: { eyebrow: 'PROYECTOS DESTACADOS', title: 'Hechos para el mundo real.', description: 'Productos y sistemas creados a partir de problemas concretos, diseño claro e ingeniería cuidadosa.', filterLabel: 'Filtrar proyectos', filters: [{ id: 'all', label: 'Todos' }, { id: 'production', label: 'Sistemas en producción' }, { id: 'assessment', label: 'Prueba técnica' }], view: 'Explorar proyecto', close: 'Cerrar detalles del proyecto', challenge: 'La oportunidad', solution: 'El enfoque', imageFallback: 'VISTA DEL PROYECTO' },
     projects: [
@@ -64,6 +82,20 @@ export const portfolio: Record<'en' | 'es', PortfolioData> = {
       { id: 'andry-graphics', title: 'Andry Graphics', category: 'production', type: 'PLATAFORMA WEB / FULL-STACK', status: 'EN PRODUCCIÓN', subtitle: 'Una base digital para la producción visual.', description: 'Plataforma y sistema web para gestión operativa, catálogo técnico, flujo de trabajo comercial y presencia digital en el sector gráfico y de producción visual.', challenge: 'Conectar la gestión operativa, la información técnica, el flujo comercial y la presencia digital de una empresa de producción visual.', solution: 'Diseño y desarrollo de una plataforma web integrada con catálogo técnico e interfaces que apoyan las operaciones diarias y el flujo de trabajo comercial.', tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'UI/UX Systems'], image: '', domain: 'Andry Graphics' },
       { id: 'lendloop', title: 'LendLoop', category: 'assessment', type: 'Prueba Técnica • Prueba de Concepto de Ingeniería', status: 'PRUEBA TÉCNICA', subtitle: 'Una prueba de concepto de ingeniería centrada en seguridad.', description: 'Prueba técnica desarrollada con Next.js, Convex y Clerk: arquitectura serverless, minimización estricta de datos en endpoints públicos, RBAC en el servidor, webhooks bidireccionales firmados con HMAC-SHA256 y flujos idempotentes en n8n + Docker.', challenge: 'Resolver el reto técnico con minimización estricta de datos en endpoints públicos y autorización aplicada en el servidor.', solution: 'Arquitectura serverless con Next.js, Convex y Clerk, RBAC en el servidor, webhooks bidireccionales firmados con HMAC-SHA256 y flujos idempotentes en n8n y Docker.', tags: ['Next.js', 'Convex', 'Clerk', 'HMAC-SHA256', 'n8n', 'Docker'], image: '', domain: 'LendLoop' },
     ],
+    rescue: {
+      eyebrow: 'RESCATE DE APPS EN 48 HORAS', title: '¿Hiciste tu app con herramientas de IA?', accent: 'La dejo funcionando y lista para lanzar.',
+      description: 'Lovable, Bolt, v0 o Cursor te llevaron al 90 %. Ahora falla el despliegue, el inicio de sesión no funciona o los pagos nunca entran. Encuentro lo que de verdad está roto, lo arreglo y te la devuelvo funcionando, a precio fijo.',
+      problemsLabel: 'Lo que más arreglo',
+      problems: ['Despliegue o build que falla', 'Inicio de sesión que no funciona', 'Pagos y webhooks de Stripe', 'Base de datos abierta a cualquiera (reglas de Firebase / Supabase)', 'Un arreglo de la IA rompe otras tres cosas', 'Variables de entorno, dominio y hosting'],
+      featuredLabel: 'El más pedido',
+      plans: [
+        { id: 'diagnosis', name: 'Diagnóstico gratis', price: '$0', timing: '15 minutos', featured: false, items: ['Reviso tu repo o lo vemos en pantalla compartida', 'Una lista clara de qué está roto y por qué', 'Presupuesto fijo antes de empezar'], cta: 'Pedir diagnóstico gratis' },
+        { id: 'fix-sprint', name: 'Fix Sprint', price: '$150', timing: 'Entrega en 48 horas', featured: true, items: ['Un problema bloqueante resuelto', 'Despliegue, inicio de sesión, pagos, reglas de base de datos o un bug crítico', 'Resumen breve de qué cambió y por qué'], cta: 'Empezar un Fix Sprint' },
+        { id: 'launch-pack', name: 'Launch Pack', price: '$300', timing: 'Entrega en 3 a 5 días', featured: false, items: ['Todo lo del Fix Sprint', 'Dominio, inicio de sesión y Stripe funcionando de punta a punta', 'Reglas de base de datos y claves protegidas', 'Analítica básica para ver a tus primeros usuarios'], cta: 'Dejarla lista para lanzar' },
+      ],
+      terms: '50 % para empezar y 50 % cuando la veas funcionando. Horario UTC-4, igual que la costa este de EE. UU.',
+      stackNote: 'Next.js · React · TypeScript · Firebase · Supabase · Vercel · Stripe',
+    },
     principles: { eyebrow: 'CÓMO TRABAJO', title: 'Los detalles marcan la diferencia.', description: 'Un buen producto necesita diseño claro, sistemas confiables y una base capaz de evolucionar.', items: [
       { icon: 'layers', title: 'Diseño con propósito', text: 'Parto del problema y hago que cada decisión de interfaz tenga sentido.' }, { icon: 'code', title: 'Construir para durar', text: 'Arquitectura comprensible, mantenible y preparada para crecer.' }, { icon: 'sparkles', title: 'Conectar todo el sistema', text: 'Integro diseño, lógica de aplicación, datos y automatización.' }, { icon: 'users', title: 'Crear para las personas', text: 'Experiencias accesibles y adaptables que respetan a quienes las usan.' },
     ] },
